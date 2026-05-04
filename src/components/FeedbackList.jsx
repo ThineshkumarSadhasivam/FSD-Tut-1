@@ -1,33 +1,41 @@
+
 function FeedbackList({ feedbacks }) {
+  if (!feedbacks || feedbacks.length === 0) {
+    return (
+      <div className="feedback-list">
+        <h2>Submitted Feedback</h2>
+        <p className="no-feedback">No feedback submitted yet. Be the first to share your thoughts!</p>
+      </div>
+    );
+  }
+
   return (
     <div className="feedback-list">
       <h2>Submitted Feedback ({feedbacks.length})</h2>
-      
-      {feedbacks.length === 0 ? (
-        <div className="no-feedback">
-          <p>No feedback submitted yet. Be the first to share your thoughts!</p>
-        </div>
-      ) : (
-        <div className="feedback-items">
-          {feedbacks.map((feedback) => (
-            <div key={feedback.id} className="feedback-item-card">
-              <div className="item-header">
-                <h3 className="student-name">👤 {feedback.studentName}</h3>
-                <span className="timestamp">{feedback.timestamp}</span>
+      <div className="feedback-items">
+        {feedbacks.map((feedback) => (
+          <div key={feedback.id} className="feedback-item">
+            <div className="feedback-header">
+              <h3 className="student-name">{feedback.studentName}</h3>
+              <span className="timestamp">{feedback.timestamp}</span>
+            </div>
+            
+            <div className="feedback-details">
+              <div className="detail-item email">
+                <strong>Email:</strong> {feedback.email}
               </div>
-              
-              <div className="item-meta">
-                <span><strong>Email:</strong> {feedback.email}</span>
-                <span><strong>Contact:</strong> {feedback.contactNo}</span>
-              </div>
-              
-              <div className="item-message">
-                <p>{feedback.feedbackMessage}</p>
+              <div className="detail-item contact">
+                <strong>Contact:</strong> {feedback.contactNo}
               </div>
             </div>
-          ))}
-        </div>
-      )}
+            
+            <div className="feedback-message">
+              <strong>Feedback:</strong>
+              <p>{feedback.feedbackMessage}</p>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

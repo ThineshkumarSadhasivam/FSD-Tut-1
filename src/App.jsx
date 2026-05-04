@@ -7,7 +7,6 @@ function App() {
   const [feedbacks, setFeedbacks] = useState([]);
 
   const handleFeedbackSubmit = (newFeedback) => {
-    // Adding the new feedback to the top of the list
     setFeedbacks(prevFeedbacks => [newFeedback, ...prevFeedbacks]);
   };
 
@@ -15,16 +14,16 @@ function App() {
     <div className="app">
       <header className="app-header">
         <h1>Student Feedback System</h1>
-        <p>Your voice matters. Help us improve the learning experience.</p>
+        <p>Share your thoughts and see what others have to say</p>
       </header>
       
       <main className="app-main">
         <div className="container">
-          <div className="feedback-section form-sticky">
+          <div className="feedback-section">
             <FeedbackForm onFeedbackSubmit={handleFeedbackSubmit} />
           </div>
           
-          <div className="feedback-section list-scroll">
+          <div className="feedback-section feedback-list-container">
             <FeedbackList feedbacks={feedbacks} />
           </div>
         </div>
